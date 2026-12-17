@@ -195,7 +195,7 @@ function renderMenu() {
   if (state.tab === 'chess') {
     content.innerHTML = `<div class="card" style="cursor:default">
       <div class="avatar">♟️</div>
-[17.12.2026 19:28] Zagadka_Art: <div><h3>Шахматы против персонажа</h3><p>Играй против сестры Накано</p></div>
+<div><h3>Шахматы против персонажа</h3><p>Играй против сестры Накано</p></div>
     </div>
     <button class="primary" onclick="state.screen='setup'; render()">Настроить стол</button>;
   } else if (state.tab === 'uno') {
@@ -304,7 +304,7 @@ function getPseudoMoves(board, r, c, color) {
   }
   return moves;
 }
-[17.12.2026 19:28] Zagadka_Art: function findKing(board, color) {
+function findKing(board, color) {
   for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
     const p = board[r][c];
     if (p && p.toLowerCase() === 'k' && pieceColor(p) === color) return [r,c];
@@ -418,7 +418,7 @@ function onChessSquare(r,c) {
   const b = s.board;
   if (s.selected) {
     const [sr,sc] = s.selected;
-[17.12.2026 19:28] Zagadka_Art: if (sr===r && sc===c) { s.selected=null; renderChess(); return; }
+if (sr===r && sc===c) { s.selected=null; renderChess(); return; }
     const moves = getLegalMoves(b, sr, sc, 'w');
     if (moves.some(m => m[0]===r && m[1]===c)) {
       s.board = makeMove(b, [sr,sc], [r,c]);
@@ -536,7 +536,7 @@ function renderUno() {
     </div>
     <div id="status">${u.over ? u.overText : (u.turn==='player' ? 'Твой ход' : 'Ход персонажа...')}</div>
     <div class="uno-hand" id="hand"></div>
-[17.12.2026 19:28] Zagadka_Art: `;
+`;
   app.innerHTML = html;
   const hand = document.getElementById('hand');
   u.player.forEach((card, idx) => {
